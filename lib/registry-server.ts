@@ -1,6 +1,19 @@
-import fs from "fs";
-import path from "path";
 import { components as rawComponents, type Component } from "./registry";
+
+const uiComponentSources = import.meta.glob<string>("/components/ui/*.tsx", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const previewComponentSources = import.meta.glob<string>(
+  "/components/site/previews/*.tsx",
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  },
+);
 
 function getComponentFileName(name: string): string {
   if (name.toLowerCase().includes("shader")) {
@@ -29,7 +42,6 @@ function cleanUsageCode(code: string): string {
 
   let cleaned = code;
 
-  // 1. Remove useViewer import
   cleaned = cleaned.replace(
     /import\s+\{\s*useViewer\s*\}\s+from\s+["']@\/lib\/viewer-context["'];?\n?/g,
     "",
@@ -39,7 +51,6 @@ function cleanUsageCode(code: string): string {
     "",
   );
 
-  // 2. Normalize component relative imports to @/components/ui/
   cleaned = cleaned.replace(
     /from\s+["']\.\.\/\.\.\/ui\/([^"']+)["']/g,
     'from "@/components/ui/$1"',
@@ -49,19 +60,16 @@ function cleanUsageCode(code: string): string {
     'from "@/components/ui/$1"',
   );
 
-  // 3. Remove const { previewContainer } = useViewer();
   cleaned = cleaned.replace(
     /const\s+\{\s*previewContainer\s*\}\s*=\s*useViewer\(\);?\n?/g,
     "",
   );
 
-  // 4. Remove if (!previewContainer) { ... } block
   cleaned = cleaned.replace(
     /if\s*\(\s*!previewContainer\s*\)\s*\{[\s\S]*?\}\n?/g,
     "",
   );
 
-  // 5. Remove ref setups
   cleaned = cleaned.replace(
     /const\s+scrollContainerRef\s*=\s*\{\s*current:\s*previewContainer\s*\};?\n?/g,
     "",
@@ -71,7 +79,6 @@ function cleanUsageCode(code: string): string {
     "",
   );
 
-  // 6. Remove scrollContainerRef and containerRef props from the JSX call
   cleaned = cleaned.replace(
     /scrollContainerRef\s*=\s*\{\s*(?:scrollContainerRef|dummyRef)[\s\S]*?as\s*unknown\s*as\s*React\.RefObject<[^>]+>\s*\}/g,
     "",
@@ -81,7 +88,6 @@ function cleanUsageCode(code: string): string {
     "",
   );
 
-  // Also match simplified refs if they exist
   cleaned = cleaned.replace(
     /scrollContainerRef\s*=\s*\{\s*(?:scrollContainerRef|dummyRef)\s*\}/g,
     "",
@@ -91,11 +97,10 @@ function cleanUsageCode(code: string): string {
     "",
   );
 
-  // Normalize newlines and filter duplicate empty lines
   const lines = cleaned.split("\n");
   const filteredLines = [];
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trimRight();
+    const line = lines[i].trimEnd();
     if (line === "") {
       if (
         filteredLines.length > 0 &&
@@ -108,7 +113,6 @@ function cleanUsageCode(code: string): string {
     }
   }
 
-  // Remove empty lines right after function declarations or start of blocks
   const resultLines = [];
   for (let i = 0; i < filteredLines.length; i++) {
     const line = filteredLines[i];
@@ -121,35 +125,15 @@ function cleanUsageCode(code: string): string {
   return resultLines.join("\n");
 }
 
-export function getRegistryComponent(slug: string): Component | null {
-  const component = rawComponents.find((c) => c.slug === slug);
-  if (!component) return null;
-
-  let code = "";
-  try {
-    const fileName = getComponentFileName(component.name);
-    const filePath = path.join(process.cwd(), "components", "ui", fileName);
-    code = fs.readFileSync(filePath, "utf8");
-  } catch (err) {
-    console.error(`Error reading component file for ${component.name}:`, err);
-  }
+function hydrateComponent(component: Component): Component {
+  const fileName = getComponentFileName(component.name);
+  const code = uiComponentSources[`/components/ui/${fileName}`] ?? "";
 
   const previewFile = getPreviewFileName(component.previewFile, component.name);
-  let usageCode = component.usageCode || "";
-  if (!usageCode) {
-    try {
-      const previewPath = path.join(
-        process.cwd(),
-        "components",
-        "site",
-        "previews",
-        previewFile,
-      );
-      usageCode = fs.readFileSync(previewPath, "utf8");
-    } catch (err) {
-      console.error(`Error reading preview file for ${component.name}:`, err);
-    }
-  }
+  const usageCode =
+    component.usageCode ||
+    previewComponentSources[`/components/site/previews/${previewFile}`] ||
+    "";
 
   return {
     ...component,
@@ -158,38 +142,12 @@ export function getRegistryComponent(slug: string): Component | null {
   };
 }
 
+export function getRegistryComponent(slug: string): Component | null {
+  const component = rawComponents.find((c) => c.slug === slug);
+  if (!component) return null;
+  return hydrateComponent(component);
+}
+
 export function getRegistryComponents(): Component[] {
-  return rawComponents.map((c) => {
-    let code = "";
-    try {
-      const fileName = getComponentFileName(c.name);
-      const filePath = path.join(process.cwd(), "components", "ui", fileName);
-      code = fs.readFileSync(filePath, "utf8");
-    } catch (err) {
-      console.error(`Error reading component file for ${c.name}:`, err);
-    }
-
-    const previewFile = getPreviewFileName(c.previewFile, c.name);
-    let usageCode = c.usageCode || "";
-    if (!usageCode) {
-      try {
-        const previewPath = path.join(
-          process.cwd(),
-          "components",
-          "site",
-          "previews",
-          previewFile,
-        );
-        usageCode = fs.readFileSync(previewPath, "utf8");
-      } catch (err) {
-        console.error(`Error reading preview file for ${c.name}:`, err);
-      }
-    }
-
-    return {
-      ...c,
-      code,
-      usageCode: cleanUsageCode(usageCode),
-    };
-  });
+  return rawComponents.map(hydrateComponent);
 }

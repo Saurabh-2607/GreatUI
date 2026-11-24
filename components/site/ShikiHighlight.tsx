@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createHighlighter, type Highlighter } from "shiki";
+import type { Highlighter } from "shiki/bundle/web";
 import { greatUiLight, greatUiDark } from "@/lib/themes";
 
 let highlighterPromise: Promise<Highlighter> | null = null;
 
-function getHighlighter() {
-  if (!highlighterPromise) {
-    highlighterPromise = createHighlighter({
+function getHighlighter(): Promise<Highlighter> {
+  if (import.meta.env.SSR) {
+    return Promise.reject(new Error("Shiki highlighter is client-only"));
+  }
+
+  if (highlighterPromise) {
+    return highlighterPromise;
+  }
+
+  const promise = import("shiki/bundle/web").then(({ createHighlighter }) =>
+    createHighlighter({
       themes: [greatUiLight, greatUiDark],
       langs: [
         "typescript",
@@ -20,9 +28,10 @@ function getHighlighter() {
         "bash",
         "markdown",
       ],
-    });
-  }
-  return highlighterPromise;
+    }),
+  );
+  highlighterPromise = promise;
+  return promise;
 }
 
 interface ShikiHighlightProps {
