@@ -1,50 +1,43 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { promises as fs } from "node:fs";
-import { join } from "node:path";
+import satori from "@cf-wasm/satori/workerd";
+import { Resvg } from "@cf-wasm/resvg/workerd";
+import baseImageDataUrl from "@/src/assets/opengraph-image-base.png?inline";
+import ttCommonsFontDataUrl from "@/src/assets/tt-commons-medium.ttf?inline";
+
+function dataUrlToUint8Array(dataUrl: string): Uint8Array {
+  const commaIdx = dataUrl.indexOf(",");
+  const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+let cachedFontBuffer: ArrayBuffer | null = null;
+
+function getFontBuffer(): ArrayBuffer {
+  if (!cachedFontBuffer) {
+    const bytes = dataUrlToUint8Array(ttCommonsFontDataUrl);
+    cachedFontBuffer = bytes.buffer.slice(
+      bytes.byteOffset,
+      bytes.byteOffset + bytes.byteLength,
+    ) as ArrayBuffer;
+  }
+  return cachedFontBuffer;
+}
 
 export const Route = createFileRoute("/api/og")({
   server: {
     handlers: {
       GET: async ({ request }) => {
         try {
-          const [{ default: satori }, { Resvg }] = await Promise.all([
-            import("satori"),
-            import("@resvg/resvg-js"),
-          ]);
           const { searchParams } = new URL(request.url);
           const rawTitle = searchParams.get("title") || "Great UI";
           const title = rawTitle.replace(/\s*component$/i, "");
           const breadcrumbs = searchParams.get("breadcrumbs");
-
-          const imagePath = join(
-            process.cwd(),
-            "public",
-            "opengraph-image-base.png",
-          );
-          let base64Image = "";
-          try {
-            const imageData = await fs.readFile(imagePath);
-            base64Image = `data:image/png;base64,${imageData.toString("base64")}`;
-          } catch (e) {
-            console.error("Failed to read base OG image:", e);
-          }
-
-          const fontPath = join(
-            process.cwd(),
-            "public",
-            "fonts",
-            "TT Commons Medium.ttf",
-          );
-          let fontData: ArrayBuffer | undefined;
-          try {
-            const file = await fs.readFile(fontPath);
-            fontData = file.buffer.slice(
-              file.byteOffset,
-              file.byteOffset + file.byteLength,
-            );
-          } catch (e) {
-            console.error("Failed to read font:", e);
-          }
+          const fontData = getFontBuffer();
 
           const svg = await satori(
             <div
@@ -57,9 +50,9 @@ export const Route = createFileRoute("/api/og")({
                 backgroundColor: "#000000",
               }}
             >
-              {base64Image && (
+              {baseImageDataUrl && (
                 <img
-                  src={base64Image}
+                  src={baseImageDataUrl}
                   alt=""
                   style={{
                     position: "absolute",
@@ -108,25 +101,23 @@ export const Route = createFileRoute("/api/og")({
             {
               width: 1200,
               height: 630,
-              fonts: fontData
-                ? [
-                    {
-                      name: "TT Commons",
-                      data: fontData,
-                      weight: 500,
-                      style: "normal",
-                    },
-                  ]
-                : [],
+              fonts: [
+                {
+                  name: "TT Commons",
+                  data: fontData,
+                  weight: 500,
+                  style: "normal",
+                },
+              ],
             },
           );
 
-          const resvg = new Resvg(svg, {
+          const resvg = await Resvg.async(svg, {
             fitTo: { mode: "width", value: 1200 },
           });
-          const pngBuffer = resvg.render().asPng();
+          const pngBytes = resvg.render().asPng();
 
-          return new Response(new Uint8Array(pngBuffer), {
+          return new Response(new Uint8Array(pngBytes), {
             status: 200,
             headers: {
               "Content-Type": "image/png",
@@ -135,27 +126,12 @@ export const Route = createFileRoute("/api/og")({
           });
         } catch (e) {
           const error = e as Error;
-          console.error(`OG Generation Error: ${error.message}`);
+          console.error(`OG Generation Error: ${error.stack || error.message}`);
 
-          try {
-            const fallbackPath = join(
-              process.cwd(),
-              "public",
-              "opengraph-image.png",
-            );
-            const fallbackImage = await fs.readFile(fallbackPath);
-            return new Response(new Uint8Array(fallbackImage), {
-              status: 200,
-              headers: {
-                "Content-Type": "image/png",
-                "Cache-Control": "public, max-age=7776000, immutable",
-              },
-            });
-          } catch {
-            return new Response("Failed to generate the image", {
-              status: 500,
-            });
-          }
+          return Response.redirect(
+            new URL("/opengraph-image.png", request.url).toString(),
+            307,
+          );
         }
       },
     },
