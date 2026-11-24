@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import { motion, AnimatePresence } from "motion/react";
 import { TextMorph } from "torph/react";
@@ -28,7 +28,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
       <Container className="py-3">
         <div className="relative flex w-full items-center justify-between">
           <Link
-            href="/"
+            to="/"
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex h-10 items-center gap-2.5 transition-opacity hover:opacity-90"
           >
@@ -44,7 +44,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
 
           <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-lg font-medium md:flex">
             <Link
-              href="/components"
+              to="/components"
               onClick={() =>
                 posthog.capture("nav_components_clicked", {
                   location: "navbar",
@@ -55,7 +55,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
               Components
             </Link>
             <Link
-              href="/sponsors"
+              to="/sponsors"
               onClick={() =>
                 posthog.capture("nav_sponsors_clicked", { location: "navbar" })
               }
@@ -200,7 +200,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
             >
               <nav className="flex flex-col gap-1">
                 <Link
-                  href="/components"
+                  to="/components"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                     posthog.capture("nav_components_clicked", {
@@ -225,7 +225,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
                   </svg>
                 </Link>
                 <Link
-                  href="/sponsors"
+                  to="/sponsors"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                     posthog.capture("nav_sponsors_clicked", {
@@ -250,7 +250,7 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
                   </svg>
                 </Link>
                 <Link
-                  href="/changelog"
+                  to="/changelog"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-lg font-medium text-neutral-800 transition-colors hover:bg-neutral-200/70 dark:text-neutral-200 dark:hover:bg-neutral-800/70"
                 >

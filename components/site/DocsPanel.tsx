@@ -4,7 +4,7 @@ import { useState, useEffect, useSyncExternalStore } from "react";
 import posthog from "posthog-js";
 import { type Component, components } from "@/lib/registry";
 import { CATEGORY_ORDER, componentsByCategory } from "@/lib/categories";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import {
   CopyCheckIcon,
   CodeIcon,
@@ -163,7 +163,8 @@ export default function DocsPanel({ component }: { component: Component }) {
             <ComponentActions component={component} />
 
             <Link
-              href={prevComponent ? `/components/${prevComponent.slug}` : "#"}
+              to={prevComponent ? "/components/$slug" : "."}
+              params={prevComponent ? { slug: prevComponent.slug } : undefined}
               className={`flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700 transition-colors dark:bg-[#222] dark:text-neutral-200 ${!prevComponent ? "pointer-events-none cursor-not-allowed opacity-50" : "hover:bg-neutral-200 dark:hover:bg-[#2a2a2a]"}`}
             >
               <svg
@@ -182,7 +183,8 @@ export default function DocsPanel({ component }: { component: Component }) {
             </Link>
 
             <Link
-              href={nextComponent ? `/components/${nextComponent.slug}` : "#"}
+              to={nextComponent ? "/components/$slug" : "."}
+              params={nextComponent ? { slug: nextComponent.slug } : undefined}
               className={`flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700 transition-colors dark:bg-[#222] dark:text-neutral-200 ${!nextComponent ? "pointer-events-none cursor-not-allowed opacity-50" : "hover:bg-neutral-200 dark:hover:bg-[#2a2a2a]"}`}
             >
               <svg

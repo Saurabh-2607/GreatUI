@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { changelogData, type ChangelogItem } from "@/lib/changelog";
 import {
   components,
@@ -173,10 +173,24 @@ function parseMarkdownLinks(text: string) {
   return parts.map((part, i) => {
     const match = part.match(/\[(.*?)\]\((.*?)\)/);
     if (match) {
+      const target = match[2];
+      if (target.startsWith("http")) {
+        return (
+          <a
+            key={i}
+            href={target}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#f6821f] underline decoration-[#f6821f]/30 underline-offset-4 transition-colors hover:decoration-[#f6821f]"
+          >
+            {match[1]}
+          </a>
+        );
+      }
       return (
         <Link
           key={i}
-          href={match[2]}
+          to={target as never}
           className="font-medium text-[#f6821f] underline decoration-[#f6821f]/30 underline-offset-4 transition-colors hover:decoration-[#f6821f]"
         >
           {match[1]}
@@ -264,7 +278,8 @@ export default function ChangelogTimeline() {
                   >
                     {logComponents.map((c) => (
                       <Link
-                        href={`/components/${c.slug}`}
+                        to="/components/$slug"
+                        params={{ slug: c.slug }}
                         key={c.slug}
                         aria-label={`View ${c.name} component`}
                         className="group relative block cursor-pointer overflow-hidden rounded-2xl no-underline ring-1 ring-neutral-200/50 transition-shadow hover:shadow-md dark:ring-neutral-800/80"

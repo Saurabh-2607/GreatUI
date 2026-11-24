@@ -8,7 +8,7 @@ import React, {
   useImperativeHandle,
 } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const path1Variants = {
@@ -216,7 +216,7 @@ export const FloatingMenu = forwardRef<HTMLDivElement, FloatingMenuProps>(
                         }}
                       >
                         <Link
-                          href={link.href}
+                          to={link.href as never}
                           onClick={() => setIsOpen(false)}
                           className="block text-[32px] leading-snug font-bold text-neutral-900 transition-colors hover:text-neutral-600 dark:text-white dark:hover:text-neutral-300"
                         >
@@ -255,7 +255,7 @@ export const FloatingMenu = forwardRef<HTMLDivElement, FloatingMenuProps>(
                         }}
                       >
                         <Link
-                          href={link.href}
+                          to={link.href as never}
                           onClick={() => setIsOpen(false)}
                           className="block text-lg font-medium text-neutral-800 transition-colors hover:text-neutral-500 dark:text-neutral-200 dark:hover:text-neutral-400"
                         >

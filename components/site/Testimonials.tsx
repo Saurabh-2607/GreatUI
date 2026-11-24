@@ -1,6 +1,7 @@
 import Container from "@/components/site/Container";
 import { CustomTweet } from "@/components/site/custom-tweet";
 import { cn } from "@/lib/utils";
+import type { SerializedTweet } from "@/src/server/site.server";
 
 const ALL_TWEETS = [
   "2091470939993026659",
@@ -19,10 +20,12 @@ const ALL_TWEETS = [
 
 const MarqueeRow = ({
   items,
+  tweets,
   reverse = false,
   speed = "40s",
 }: {
   items: string[];
+  tweets?: Record<string, SerializedTweet | null>;
   reverse?: boolean;
   speed?: string;
 }) => {
@@ -40,7 +43,7 @@ const MarqueeRow = ({
             key={`${id}-${idx}`}
             className="flex w-[280px] shrink-0 items-stretch sm:w-[320px]"
           >
-            <CustomTweet id={id} className="h-full flex-1" />
+            <CustomTweet tweet={tweets?.[id]} className="h-full flex-1" />
           </div>
         ))}
       </div>
@@ -48,7 +51,11 @@ const MarqueeRow = ({
   );
 };
 
-export default function Testimonials() {
+export default function Testimonials({
+  tweets,
+}: {
+  tweets?: Record<string, SerializedTweet | null>;
+}) {
   const row1 = ALL_TWEETS.slice(0, 4);
   const row2 = ALL_TWEETS.slice(4, 8);
   const row3 = ALL_TWEETS.slice(8, 12);
@@ -83,9 +90,9 @@ export default function Testimonials() {
       </Container>
 
       <div className="relative flex flex-col gap-4 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-        <MarqueeRow items={row1} speed="45s" />
-        <MarqueeRow items={row2} speed="55s" reverse />
-        <MarqueeRow items={row3} speed="40s" />
+        <MarqueeRow items={row1} tweets={tweets} speed="45s" />
+        <MarqueeRow items={row2} tweets={tweets} speed="55s" reverse />
+        <MarqueeRow items={row3} tweets={tweets} speed="40s" />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import {
   ScrambledInstallCommand,
   PkgManager,
@@ -227,7 +227,7 @@ export default function BentoGridShowcase() {
           <RadialGooeyMenu items={RADIAL_MENU_ITEMS} />
         </div>
         <Link
-          href="/components"
+          to="/components"
           className="group flex min-h-[250px] flex-col items-center justify-center rounded-3xl bg-neutral-100/60 p-4 transition-colors hover:bg-neutral-200/60 sm:p-5 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/60"
         >
           <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-neutral-900 shadow-sm transition-transform group-hover:scale-110 dark:bg-neutral-800 dark:text-white">

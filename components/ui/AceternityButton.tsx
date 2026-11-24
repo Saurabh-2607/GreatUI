@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 export interface AceternityButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -90,7 +90,7 @@ export default function AceternityButton({
 
   if (href && !isLoading) {
     return (
-      <Link href={href} className={combinedClasses} translate="no">
+      <Link to={href as never} className={combinedClasses} translate="no">
         {content}
       </Link>
     );

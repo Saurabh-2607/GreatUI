@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import { components } from "@/lib/registry";
 import { GithubIcon, CubeIcon, BlocksIcon } from "./Icons";
@@ -23,7 +23,7 @@ export default function CTASection() {
 
           <div className="relative z-10 mt-8 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
             <Link
-              href="/components"
+              to="/components"
               onClick={() =>
                 posthog.capture("components_catalogue_opened", {
                   location: "homepage_cta",

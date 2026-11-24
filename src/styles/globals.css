@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "TT Commons";
+  src: url("/fonts/TT Commons Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Commons";
+  src: url("/fonts/TT Commons Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Commons";
+  src: url("/fonts/TT Commons DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Commons";
+  src: url("/fonts/TT Commons Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Commons";
+  src: url("/fonts/TT Commons ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f5f5f5;
+  --border: rgba(9, 9, 11, 0.16);
+  --color-decor-dots-100: rgba(9, 9, 11, 0.12);
+  --color-border-100: rgba(9, 9, 11, 0.16);
+  --font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono:
+    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-tt: "TT Commons", sans-serif;
+  --font-tt-commons: "TT Commons", sans-serif;
+}
+
+.dark {
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-100);
+  --muted: #141414;
+  --border: rgba(237, 237, 237, 0.15);
+  --color-decor-dots-100: rgba(237, 237, 237, 0.15);
+  --color-border-100: rgba(237, 237, 237, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: #f6821f;
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-tt: var(--font-tt);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.shiki {
+  background-color: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  overflow: visible !important;
+}
+
+.shiki code {
+  background-color: transparent !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.dark .shiki {
+  color: var(--shiki-dark) !important;
+}
+
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+[data-slot="carbon-ads"] {
+  [id^="carbonads"] {
+    max-width: 100%;
+    border-radius: 1.25rem;
+    border: none !important;
+  }
+
+  #carbon-responsive,
+  #carbonads {
+    --carbon-padding: 0.6em;
+    --carbon-bg-primary: var(--muted);
+    --carbon-bg-secondary: transparent;
+    --carbon-text-color: var(--foreground);
+    font-size: 12px;
+    border-radius: 1.25rem;
+    border: none !important;
+    max-width: 100%;
+  }
+
+  #carbon-responsive .carbon-responsive-wrap,
+  #carbon-responsive.carbon-responsive--narrow .carbon-responsive-wrap,
+  .carbon-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.625rem !important;
+    border-radius: 1.25rem;
+    border: none !important;
+    overflow: hidden;
+    background-color: var(--muted) !important;
+  }
+
+  #carbon-responsive .carbon-responsive-wrap-bg {
+    background-color: var(--muted) !important;
+  }
+
+  #carbon-responsive .carbon-responsive-wrap-bg::before,
+  #carbon-responsive .carbon-responsive-wrap-bg::after {
+    display: none !important;
+  }
+
+  #carbon-responsive .carbon-img,
+  #carbon-responsive .carbon-img-large,
+  #carbon-responsive.carbon-responsive--narrow .carbon-img,
+  #carbon-responsive.carbon-responsive--narrow .carbon-img-large,
+  .carbon-img {
+    flex: 0 0 100px !important;
+    width: 100px !important;
+    max-width: 100px !important;
+    min-width: 100px !important;
+    height: 100px !important;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: none !important;
+  }
+
+  #carbon-responsive .carbon-img img,
+  #carbon-responsive .carbon-img-large img,
+  #carbon-responsive.carbon-responsive--narrow .carbon-img img,
+  #carbon-responsive.carbon-responsive--narrow .carbon-img-large img,
+  .carbon-img img {
+    width: 100px !important;
+    height: 100px !important;
+    max-width: 100px !important;
+    max-height: 100px !important;
+    object-fit: cover !important;
+    border-radius: 0.75rem;
+    border: none !important;
+    display: block !important;
+  }
+
+  #carbon-responsive .carbon-text,
+  .carbon-text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--foreground) !important;
+    text-align: left !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #carbon-responsive .carbon-description,
+  .carbon-text .carbon-description {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 4 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    color: var(--foreground) !important;
+  }
+
+  .carbon-poweredby,
+  .carbon-via {
+    font-size: 10px !important;
+    text-align: right !important;
+    display: block !important;
+    color: var(--muted-foreground) !important;
+    margin-top: 0.25rem !important;
+    opacity: 0.75 !important;
+  }
+
+  #carbon-cover {
+    display: none !important;
+  }
+}
+
+@keyframes toc-rail {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes toc-item {
+  from {
+    opacity: 0;
+    transform: translateX(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toc-scope {
+  to {
+    transform: translateX(-12px);
+  }
+}
+
+.animate-toc-rail {
+  animation: toc-rail 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toc-item {
+  animation: toc-item 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toc-scope {
+  animation: toc-scope 1.1s linear infinite;
+}

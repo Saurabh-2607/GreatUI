@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@tanstack/react-router";
 import { Command } from "cmdk";
 import posthog from "posthog-js";
 import { motion, AnimatePresence } from "motion/react";
@@ -135,7 +135,7 @@ export function SearchCommand() {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [isMobile, setIsMobile] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
   const { toggleTheme } = useTheme();
   const [copied, setCopied] = useState(false);
 
@@ -296,7 +296,7 @@ export function SearchCommand() {
       return;
     }
 
-    router.push(url);
+    navigate({ to: url as never });
     setOpen(false);
     setSearch("");
     posthog.capture("search_item_selected", {

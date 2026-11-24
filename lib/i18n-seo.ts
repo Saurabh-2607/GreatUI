@@ -1,5 +1,9 @@
 export const BASE_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://www.great-ui.com";
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_APP_URL || import.meta.env?.NEXT_PUBLIC_APP_URL)) ||
+  (typeof process !== "undefined" &&
+    (process.env?.VITE_APP_URL || process.env?.NEXT_PUBLIC_APP_URL)) ||
+  "https://www.great-ui.com";
 
 export type SupportedLocale = "en" | "zh-CN" | "es" | "fr" | "ar" | "ja";
 

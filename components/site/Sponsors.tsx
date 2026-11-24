@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import Container from "./Container";
 
@@ -21,7 +21,8 @@ export function Sponsors() {
 
         <div className="relative z-10 mt-8 flex flex-col items-center gap-4 md:flex-row md:items-end md:gap-6">
           <Link
-            href="/sponsors#tiers"
+            to="/sponsors"
+            hash="tiers"
             onClick={() =>
               posthog.capture("sponsorship_link_clicked", { tier: "platinum" })
             }
@@ -36,7 +37,8 @@ export function Sponsors() {
           </Link>
 
           <Link
-            href="/sponsors#tiers"
+            to="/sponsors"
+            hash="tiers"
             onClick={() =>
               posthog.capture("sponsorship_link_clicked", { tier: "gold" })
             }
@@ -51,7 +53,8 @@ export function Sponsors() {
           </Link>
 
           <Link
-            href="/sponsors#tiers"
+            to="/sponsors"
+            hash="tiers"
             onClick={() =>
               posthog.capture("sponsorship_link_clicked", { tier: "silver" })
             }
