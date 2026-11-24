@@ -2,6 +2,7 @@
   "name": "great-ui",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/Saurabh-2607/GreatUI.git"
@@ -11,40 +12,48 @@
     "url": "https://github.com/Saurabh-2607/GreatUI/issues"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite dev",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
     "lint": "eslint",
     "format": "prettier --write .",
     "pre-commit": "tsc --noEmit && lint-staged && npm run format",
     "prepare": "husky"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.169.7",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "motion": "^12.42.2",
-    "next": "^16.3.0",
     "posthog-js": "^1.417.1",
     "posthog-node": "^5.49.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-tweet": "^3.3.1",
+    "satori": "^0.63.2",
     "tailwind-merge": "^3.6.0",
     "torph": "^0.1.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.1.0",
+    "nitro": "^3.0.261103-rc",
     "prettier": "^3.9.5",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shiki": "^4.3.1",
     "tailwindcss": "^4.3.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.3.8"
   }
 }

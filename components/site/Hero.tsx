@@ -2,7 +2,7 @@
 
 import React from "react";
 import posthog from "posthog-js";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import Container from "./Container";
 import Button from "./ui/Button";
 import { SectionIcon } from "./Icons";
@@ -21,7 +21,7 @@ export function Hero() {
         </p>
         <div className="flex w-full items-center justify-center gap-2 pt-2 **:data-[slot=button]:shadow-none">
           <Link
-            href="/components"
+            to="/components"
             onClick={() => posthog.capture("components_catalogue_opened")}
           >
             <Button

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import type { Component } from "@/lib/registry";
 import { getComponentPropsSchema } from "@/lib/propsRegistry";
 import { useViewer } from "@/lib/viewer-context";
@@ -195,7 +195,7 @@ export function DocsToc({
 
       <div className="flex flex-col gap-3.5 pt-1">
         <Link
-          href="/sponsor"
+          to="/sponsors"
           onClick={() => {
             setIsPanelOpen(false);
             setIsCodeOpen(false);

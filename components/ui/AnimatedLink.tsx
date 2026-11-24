@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link, { LinkProps } from "next/link";
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -37,10 +37,8 @@ export type AnimatedLinkVariant =
   | "wavy"
   | "textRise";
 
-export interface AnimatedLinkProps
-  extends
-    Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>,
-    LinkProps {
+export interface AnimatedLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
   children?: React.ReactNode;
   variant?: AnimatedLinkVariant;
   className?: string;
@@ -63,14 +61,14 @@ export default function AnimatedLink({
   if (variant === "clipFillY") {
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-block text-xl font-medium text-neutral-600 dark:text-neutral-400",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <span className="relative block">{children}</span>
         <motion.span
@@ -91,14 +89,14 @@ export default function AnimatedLink({
   if (variant === "clipFillX") {
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-block text-xl font-medium text-neutral-600 dark:text-neutral-400",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <span className="relative block">{children}</span>
         <motion.span
@@ -119,14 +117,14 @@ export default function AnimatedLink({
   if (variant === "clipCenter") {
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-block text-xl font-medium text-neutral-600 dark:text-neutral-400",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <span className="relative block">{children}</span>
         <motion.span
@@ -150,14 +148,14 @@ export default function AnimatedLink({
 
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-block text-xl font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <span className="relative z-10">{children}</span>
         <div
@@ -180,14 +178,14 @@ export default function AnimatedLink({
   if (variant === "wavy") {
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-block text-xl font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <span className="relative z-10">{children}</span>
         <div
@@ -222,14 +220,14 @@ export default function AnimatedLink({
   if (variant === "textRise") {
     return (
       <Link
-        href={href}
+        to={href as never}
         className={cn(
           "relative inline-flex overflow-hidden text-xl font-medium text-neutral-600 transition-colors duration-300 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
           className,
         )}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        {...props}
+        {...(props as Record<string, unknown>)}
       >
         <motion.span
           animate={{ y: isHovered ? "-100%" : "0%" }}
@@ -252,7 +250,11 @@ export default function AnimatedLink({
   }
 
   return (
-    <Link href={href} className={cn(resolvedVariant, className)} {...props}>
+    <Link
+      to={href as never}
+      className={cn(resolvedVariant, className)}
+      {...(props as Record<string, unknown>)}
+    >
       <span className="inline-flex items-center gap-2">
         {children}
         {showArrow ? (

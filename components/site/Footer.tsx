@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import Container from "./Container";
 import { GithubIcon, XIcon } from "./Icons";
 
@@ -100,19 +100,19 @@ export function Footer() {
           <div className="flex flex-col items-center justify-center gap-y-3 md:gap-y-4">
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-lg font-medium text-neutral-900 sm:text-xl dark:text-white">
               <Link
-                href="/components"
+                to="/components"
                 className="transition-colors hover:text-[#f6821f] dark:hover:text-[#f6821f]"
               >
                 Components
               </Link>
               <Link
-                href="/sponsors"
+                to="/sponsors"
                 className="transition-colors hover:text-[#f6821f] dark:hover:text-[#f6821f]"
               >
                 Sponsors
               </Link>
               <Link
-                href="/changelog"
+                to="/changelog"
                 className="transition-colors hover:text-[#f6821f] dark:hover:text-[#f6821f]"
               >
                 Changelog
@@ -155,7 +155,7 @@ export function Footer() {
 
               <div className="flex items-center gap-x-4 text-sm text-neutral-400 sm:text-base dark:text-neutral-500">
                 <Link
-                  href="/terms"
+                  to="/terms"
                   className="transition-colors hover:text-neutral-900 dark:hover:text-white"
                 >
                   Terms
@@ -164,7 +164,7 @@ export function Footer() {
                   ·
                 </span>
                 <Link
-                  href="/logo"
+                  to="/logo"
                   className="transition-colors hover:text-neutral-900 dark:hover:text-white"
                 >
                   Logo
@@ -172,21 +172,21 @@ export function Footer() {
                 <span className="text-neutral-300 dark:text-neutral-700/80">
                   ·
                 </span>
-                <Link
+                <a
                   href="/sitemap.xml"
                   className="transition-colors hover:text-neutral-900 dark:hover:text-white"
                 >
                   Sitemap
-                </Link>
+                </a>
                 <span className="text-neutral-300 dark:text-neutral-700/80">
                   ·
                 </span>
-                <Link
+                <a
                   href="/robots.txt"
                   className="transition-colors hover:text-neutral-900 dark:hover:text-white"
                 >
                   Robots.txt
-                </Link>
+                </a>
               </div>
             </div>
 

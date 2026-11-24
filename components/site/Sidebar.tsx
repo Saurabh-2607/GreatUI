@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import { motion } from "motion/react";
 import { CATEGORY_ORDER, componentsByCategory } from "@/lib/categories";
@@ -107,7 +106,7 @@ function NewBadge() {
 }
 
 export default function Sidebar({ activeSlug }: SidebarProps) {
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
   const isAllComponentsActive = pathname === "/components";
   const isSponsorsActive = pathname === "/sponsors";
   const isChangelogActive = pathname === "/changelog";
@@ -175,7 +174,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isAllComponentsActive ? activeRef : undefined}
-                    href="/components"
+                    to="/components"
                     onClick={() => {
                       posthog.capture("sidebar_all_components_navigated");
                     }}
@@ -212,7 +211,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isChangelogActive ? activeRef : undefined}
-                    href="/changelog"
+                    to="/changelog"
                     onClick={() => {
                       posthog.capture("sidebar_changelog_navigated");
                     }}
@@ -249,7 +248,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isSponsorsActive ? activeRef : undefined}
-                    href="/sponsors"
+                    to="/sponsors"
                     onClick={() => {
                       posthog.capture("sidebar_sponsors_navigated");
                     }}
@@ -307,7 +306,8 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                           ) : null}
                           <Link
                             ref={active ? activeRef : undefined}
-                            href={`/components/${c.slug}`}
+                            to="/components/$slug"
+                            params={{ slug: c.slug }}
                             onClick={() => {
                               posthog.capture("sidebar_component_navigated", {
                                 component_slug: c.slug,
