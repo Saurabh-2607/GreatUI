@@ -1337,7 +1337,7 @@ export function generateComponentLdJsonGraph(
   category: string,
 ) {
   const componentUrl = `${BASE_URL}/components/${slug}`;
-  const ogImageUrl = `${BASE_URL}/api/og?title=${encodeURIComponent(name)}&breadcrumbs=Components,${encodeURIComponent(category)}`;
+  const ogImageUrl = `${BASE_URL}/og/component-${slug}.png`;
 
   return {
     "@context": "https://schema.org",

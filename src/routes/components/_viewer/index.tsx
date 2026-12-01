@@ -16,7 +16,7 @@ export const Route = createFileRoute("/components/_viewer/")({
     const title = "Components | Great UI";
     const description =
       "Explore our collection of production-grade React & Tailwind CSS components. Copy, paste, and build interfaces instantly.";
-    const ogImage = `${baseUrl}/api/og?title=Components&breadcrumbs=Great%20UI`;
+    const ogImage = `${baseUrl}/og/components.png`;
 
     return {
       meta: [

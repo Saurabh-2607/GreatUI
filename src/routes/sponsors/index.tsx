@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sponsors/")({
     const title = "Sponsors | Great UI";
     const description =
       "Support independent open-source component development and review Great UI's platform statistics and impact.";
-    const ogImage = `${baseUrl}/api/og?title=Sponsors&description=Support%20independent%20open-source%20component%20development.`;
+    const ogImage = `${baseUrl}/og/sponsors.png`;
 
     return {
       meta: [
