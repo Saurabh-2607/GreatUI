@@ -31,7 +31,7 @@ export const Route = createFileRoute("/components/_viewer/$slug")({
     const title = `${component.name} Component`;
     const fullTitle = `${title} | Great UI`;
     const description = `${component.description} Copy and paste this accessible React component built with Tailwind CSS into your project.`;
-    const ogImageUrl = `${baseUrl}/api/og?title=${encodeURIComponent(component.name)}&breadcrumbs=Components,${encodeURIComponent(component.category)}`;
+    const ogImageUrl = `${baseUrl}/og/component-${component.slug}.png`;
     const path = `/components/${params.slug}`;
 
     return {

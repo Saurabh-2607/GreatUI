@@ -12,7 +12,7 @@ export const Route = createFileRoute("/terms")({
     const title = "Terms of Service - Great UI";
     const description =
       "The terms of service for Great UI: licensing, component registry usage, and sponsorship subscriptions.";
-    const ogImage = `${baseUrl}/api/og?title=Terms%20of%20Service&description=Licensing%2C%20registry%20usage%2C%20and%20sponsorship%20terms.`;
+    const ogImage = `${baseUrl}/og/terms.png`;
 
     return {
       meta: [

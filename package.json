@@ -13,9 +13,9 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "node scripts/generate-og.mjs && vite build",
     "preview": "vite preview",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "node scripts/generate-og.mjs && vite build && wrangler deploy",
     "lint": "eslint",
     "format": "prettier --write .",
     "pre-commit": "tsc --noEmit && lint-staged && npm run format",

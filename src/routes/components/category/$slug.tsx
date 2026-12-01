@@ -43,7 +43,7 @@ export const Route = createFileRoute("/components/category/$slug")({
     const description = categoryInfo.seoDescription;
     const canonicalPath = `/components/category/${categoryInfo.slug}`;
     const canonicalUrl = `${baseUrl}${canonicalPath}`;
-    const ogImageUrl = `${baseUrl}/api/og?title=${encodeURIComponent(categoryInfo.name + " Components")}&breadcrumbs=Components`;
+    const ogImageUrl = `${baseUrl}/og/category-${categoryInfo.slug}.png`;
 
     const i18nInfo = CATEGORY_I18N[categoryInfo.slug];
     const translatedKeywords = i18nInfo
