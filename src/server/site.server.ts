@@ -2,6 +2,7 @@ import { getTweet } from "react-tweet/api";
 import { components } from "@/lib/registry";
 import { getAllCategorySlugs } from "@/lib/categories";
 import { getLanguageAlternates, BASE_URL } from "@/lib/i18n-seo";
+import { FALLBACK_TESTIMONIAL_TWEETS } from "./testimonials-fallback";
 
 export interface SerializedTweet {
   id_str: string;
@@ -76,7 +77,9 @@ export async function fetchTestimonialsTweets(): Promise<
     TESTIMONIAL_TWEET_IDS.map(async (id) => {
       try {
         const tweet = await getTweet(id);
-        if (!tweet) return [id, null] as const;
+        if (!tweet) {
+          return [id, FALLBACK_TESTIMONIAL_TWEETS[id] ?? null] as const;
+        }
         return [
           id,
           {
@@ -90,7 +93,7 @@ export async function fetchTestimonialsTweets(): Promise<
           },
         ] as const;
       } catch {
-        return [id, null] as const;
+        return [id, FALLBACK_TESTIMONIAL_TWEETS[id] ?? null] as const;
       }
     }),
   );
