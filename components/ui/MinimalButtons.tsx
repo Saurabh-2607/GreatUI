@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 export interface MinimalButtonsProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -83,7 +83,7 @@ export default function MinimalButtons({
 
   if (href && !isLoading) {
     return (
-      <Link href={href} className={combinedClasses}>
+      <Link to={href as never} className={combinedClasses}>
         {content}
       </Link>
     );

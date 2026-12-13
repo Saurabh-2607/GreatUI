@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, createContext, useContext } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@tanstack/react-router";
 import { useTheme } from "@/components/site/ThemeProvider";
 
 const VERTEX_SHADER = `
@@ -355,7 +355,7 @@ export function WebglTransitionProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { theme } = useTheme();
 
   const [isEnabled, setIsEnabled] = useState(true);
@@ -378,7 +378,7 @@ export function WebglTransitionProvider({
 
   const triggerTransition = (url?: string) => {
     if (!isEnabled) {
-      if (url) router.push(url);
+      if (url) navigate({ to: url as never });
       return;
     }
     setPendingUrl(url || "");
@@ -425,7 +425,7 @@ export function WebglTransitionProvider({
 
   const handleViewSwap = () => {
     if (pendingUrl) {
-      router.push(pendingUrl);
+      navigate({ to: pendingUrl as never });
     }
   };
 

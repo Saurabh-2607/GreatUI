@@ -1,24 +1,15 @@
-import { getTweet } from "react-tweet/api";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+import type { SerializedTweet } from "@/src/server/site.server";
 
 const SENTENCES_TO_REMOVE = ["  and want x profile card, can do it?"];
 
-export async function CustomTweet({
-  id,
+export function CustomTweet({
+  tweet,
   className,
 }: {
-  id: string;
+  tweet?: SerializedTweet | null;
   className?: string;
 }) {
-  let tweet = null;
-  try {
-    tweet = await getTweet(id);
-  } catch (error) {
-    console.error(`Failed to fetch tweet ${id}:`, error);
-    return null;
-  }
-
   if (!tweet) return null;
 
   const { user, text, id_str } = tweet;
@@ -50,13 +41,14 @@ export async function CustomTweet({
     >
       <div className="flex w-full items-start justify-between">
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <Image
+          <img
             src={user.profile_image_url_https}
             alt={user.name}
             width={36}
             height={36}
-            className="shrink-0 rounded-full"
-            unoptimized
+            loading="lazy"
+            decoding="async"
+            className="h-9 w-9 shrink-0 rounded-full object-cover"
           />
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm leading-tight font-medium text-neutral-900 dark:text-white">
@@ -68,7 +60,6 @@ export async function CustomTweet({
           </div>
         </div>
 
-        {/* X Logo */}
         <div className="mt-0.5 ml-1 shrink-0 text-neutral-900 opacity-40 transition-opacity group-hover:opacity-100 dark:text-white">
           <svg
             viewBox="0 0 24 24"

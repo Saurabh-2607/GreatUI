@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Container from "./Container";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { components } from "@/lib/registry";
 import FloatingMenuPreview from "@/components/site/previews/FloatingMenuPreview";
 import MultilingualQuotePreview from "@/components/site/previews/MultilingualQuotePreview";
@@ -884,14 +884,16 @@ export function ComponentShowcase() {
               className="relative flex aspect-video min-h-[350px] w-full overflow-hidden rounded-3xl bg-neutral-100/60 dark:bg-neutral-900/60"
             >
               <Link
-                href={`/components/${activeTab.id}`}
+                to="/components/$slug"
+                params={{ slug: activeTab.id }}
                 className="absolute inset-0 z-20 md:hidden"
                 aria-label={`View ${activeTab.title} component`}
               />
 
               <div className="absolute right-6 bottom-6 z-30 hidden md:flex">
                 <Link
-                  href={`/components/${activeTab.id}`}
+                  to="/components/$slug"
+                  params={{ slug: activeTab.id }}
                   className="group flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 shadow-sm ring-1 ring-neutral-200/50 transition-all hover:scale-105 hover:shadow-md dark:bg-neutral-900 dark:text-white dark:ring-neutral-800"
                 >
                   View Component

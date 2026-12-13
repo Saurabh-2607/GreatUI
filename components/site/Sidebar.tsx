@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import { motion } from "motion/react";
 import { CATEGORY_ORDER, componentsByCategory } from "@/lib/categories";
@@ -107,9 +106,10 @@ function NewBadge() {
 }
 
 export default function Sidebar({ activeSlug }: SidebarProps) {
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
   const isAllComponentsActive = pathname === "/components";
   const isSponsorsActive = pathname === "/sponsors";
+  const isMcpActive = pathname === "/mcp";
   const isChangelogActive = pathname === "/changelog";
 
   const activeRef = React.useRef<HTMLAnchorElement>(null);
@@ -175,7 +175,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isAllComponentsActive ? activeRef : undefined}
-                    href="/components"
+                    to="/components"
                     onClick={() => {
                       posthog.capture("sidebar_all_components_navigated");
                     }}
@@ -205,6 +205,117 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   </Link>
                 </li>
                 <li className="relative">
+                  {isMcpActive ? (
+                    <span className="pointer-events-none absolute inset-y-0 left-2 z-10 flex items-center">
+                      <span className="h-3.5 w-1 rounded-full bg-[#f6821f]" />
+                    </span>
+                  ) : null}
+                  <Link
+                    ref={isMcpActive ? activeRef : undefined}
+                    to="/mcp"
+                    onClick={() => {
+                      posthog.capture("sidebar_mcp_navigated");
+                    }}
+                    className={cn(
+                      "group flex h-8 items-center rounded-lg px-2 text-sm transition-colors",
+                      isMcpActive
+                        ? "bg-neutral-100 font-medium text-neutral-950 dark:bg-neutral-900/90 dark:text-white"
+                        : "text-neutral-600 hover:bg-neutral-100/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-900/60 dark:hover:text-white",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex min-w-0 items-center gap-2 truncate transition-transform duration-200",
+                        isMcpActive && "translate-x-3.5",
+                      )}
+                    >
+                      <svg
+                        className={cn(
+                          "h-3.5 w-3.5 shrink-0 transition-colors",
+                          isMcpActive
+                            ? "text-[#f6821f]"
+                            : "text-neutral-400 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-white",
+                        )}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="4 17 10 11 4 5" />
+                        <line x1="12" x2="20" y1="19" y2="19" />
+                      </svg>
+                      <span>MCP</span>
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {groupedCategories.length === 0 ? (
+              <div className="flex items-center justify-center p-4 text-center">
+                <span className="text-xs text-neutral-400">No components</span>
+              </div>
+            ) : (
+              groupedCategories.map((group) => (
+                <div
+                  key={group.name}
+                  className="mt-5 flex flex-col gap-1 first:mt-1"
+                >
+                  <span className="px-2 py-1 text-[11px] font-semibold tracking-wider text-neutral-400 uppercase select-none dark:text-neutral-500">
+                    {group.name}
+                  </span>
+                  <ul className="flex flex-col gap-0.5">
+                    {group.items.map((c) => {
+                      const active = c.slug === activeSlug;
+
+                      return (
+                        <li key={c.slug} className="relative">
+                          {active ? (
+                            <span className="pointer-events-none absolute inset-y-0 left-2 z-10 flex items-center">
+                              <span className="h-3.5 w-1 rounded-full bg-[#f6821f]" />
+                            </span>
+                          ) : null}
+                          <Link
+                            ref={active ? activeRef : undefined}
+                            to="/components/$slug"
+                            params={{ slug: c.slug }}
+                            onClick={() => {
+                              posthog.capture("sidebar_component_navigated", {
+                                component_slug: c.slug,
+                                component_name: c.name,
+                                from_slug: activeSlug,
+                              });
+                            }}
+                            className={cn(
+                              "flex h-8 items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors",
+                              active
+                                ? "bg-neutral-100 font-medium text-neutral-950 dark:bg-neutral-900/90 dark:text-white"
+                                : "text-neutral-600 hover:bg-neutral-100/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-900/60 dark:hover:text-white",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "min-w-0 truncate transition-transform duration-200",
+                                active && "translate-x-3.5",
+                              )}
+                            >
+                              {c.name}
+                            </span>
+                            {c.isNew ? <NewBadge /> : null}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))
+            )}
+
+            <div className="mt-5 border-t border-neutral-200/70 pt-3 dark:border-neutral-800/70">
+              <ul className="flex flex-col gap-0.5">
+                <li className="relative">
                   {isChangelogActive ? (
                     <span className="pointer-events-none absolute inset-y-0 left-2 z-10 flex items-center">
                       <span className="h-3.5 w-1 rounded-full bg-[#f6821f]" />
@@ -212,7 +323,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isChangelogActive ? activeRef : undefined}
-                    href="/changelog"
+                    to="/changelog"
                     onClick={() => {
                       posthog.capture("sidebar_changelog_navigated");
                     }}
@@ -249,7 +360,7 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                   ) : null}
                   <Link
                     ref={isSponsorsActive ? activeRef : undefined}
-                    href="/sponsors"
+                    to="/sponsors"
                     onClick={() => {
                       posthog.capture("sidebar_sponsors_navigated");
                     }}
@@ -280,65 +391,6 @@ export default function Sidebar({ activeSlug }: SidebarProps) {
                 </li>
               </ul>
             </div>
-
-            {groupedCategories.length === 0 ? (
-              <div className="flex items-center justify-center p-4 text-center">
-                <span className="text-xs text-neutral-400">No components</span>
-              </div>
-            ) : (
-              groupedCategories.map((group) => (
-                <div
-                  key={group.name}
-                  className="mt-5 flex flex-col gap-1 first:mt-1"
-                >
-                  <span className="px-2 py-1 text-[11px] font-semibold tracking-wider text-neutral-400 uppercase select-none dark:text-neutral-500">
-                    {group.name}
-                  </span>
-                  <ul className="flex flex-col gap-0.5">
-                    {group.items.map((c) => {
-                      const active = c.slug === activeSlug;
-
-                      return (
-                        <li key={c.slug} className="relative">
-                          {active ? (
-                            <span className="pointer-events-none absolute inset-y-0 left-2 z-10 flex items-center">
-                              <span className="h-3.5 w-1 rounded-full bg-[#f6821f]" />
-                            </span>
-                          ) : null}
-                          <Link
-                            ref={active ? activeRef : undefined}
-                            href={`/components/${c.slug}`}
-                            onClick={() => {
-                              posthog.capture("sidebar_component_navigated", {
-                                component_slug: c.slug,
-                                component_name: c.name,
-                                from_slug: activeSlug,
-                              });
-                            }}
-                            className={cn(
-                              "flex h-8 items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors",
-                              active
-                                ? "bg-neutral-100 font-medium text-neutral-950 dark:bg-neutral-900/90 dark:text-white"
-                                : "text-neutral-600 hover:bg-neutral-100/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-900/60 dark:hover:text-white",
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "min-w-0 truncate transition-transform duration-200",
-                                active && "translate-x-3.5",
-                              )}
-                            >
-                              {c.name}
-                            </span>
-                            {c.isNew ? <NewBadge /> : null}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))
-            )}
           </div>
         </div>
       </div>
