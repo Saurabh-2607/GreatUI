@@ -1,7 +1,9 @@
-"use client";
-
 import React, { useState, useEffect } from "react";
 import { components } from "@/lib/registry";
+
+const previewModules = import.meta.glob<{ default: React.ComponentType }>(
+  "./previews/*.tsx",
+);
 
 interface ComponentPreviewRendererProps {
   slug: string;
@@ -21,13 +23,28 @@ function DynamicPreviewLoader({
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    import(`./previews/${filename}`)
+    const loader = previewModules[`./previews/${filename}.tsx`];
+    if (!loader) {
+      setError(true);
+      return;
+    }
+
+    let cancelled = false;
+    loader()
       .then((mod) => {
-        setPreviewComp(() => mod.default);
+        if (!cancelled) {
+          setPreviewComp(() => mod.default);
+        }
       })
       .catch(() => {
-        setError(true);
+        if (!cancelled) {
+          setError(true);
+        }
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [filename]);
 
   if (error) {

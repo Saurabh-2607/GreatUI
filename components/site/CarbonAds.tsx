@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ComponentProps } from "react";
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const SERVE_URL =
@@ -33,7 +33,7 @@ export default function CarbonAds({
   ...props
 }: ComponentProps<"div">) {
   const slotRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
   const [blocked, setBlocked] = useState(false);
 
   useSingleInstance();

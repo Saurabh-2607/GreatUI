@@ -1,5 +1,9 @@
 export const BASE_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://www.great-ui.com";
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_APP_URL || import.meta.env?.NEXT_PUBLIC_APP_URL)) ||
+  (typeof process !== "undefined" &&
+    (process.env?.VITE_APP_URL || process.env?.NEXT_PUBLIC_APP_URL)) ||
+  "https://www.great-ui.com";
 
 export type SupportedLocale = "en" | "zh-CN" | "es" | "fr" | "ar" | "ja";
 
@@ -1333,7 +1337,7 @@ export function generateComponentLdJsonGraph(
   category: string,
 ) {
   const componentUrl = `${BASE_URL}/components/${slug}`;
-  const ogImageUrl = `${BASE_URL}/api/og?title=${encodeURIComponent(name)}&breadcrumbs=Components,${encodeURIComponent(category)}`;
+  const ogImageUrl = `${BASE_URL}/og/component-${slug}.png`;
 
   return {
     "@context": "https://schema.org",
