@@ -63,6 +63,15 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
             >
               Sponsors
             </Link>
+            <Link
+              to="/mcp"
+              onClick={() =>
+                posthog.capture("nav_mcp_clicked", { location: "navbar" })
+              }
+              className="text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            >
+              MCP
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -255,6 +264,26 @@ export function Navbar({ starCount = null }: { starCount?: number | null }) {
                   className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-lg font-medium text-neutral-800 transition-colors hover:bg-neutral-200/70 dark:text-neutral-200 dark:hover:bg-neutral-800/70"
                 >
                   <span>Changelog</span>
+                  <svg
+                    className="h-4 w-4 text-neutral-400"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </Link>
+                <Link
+                  to="/mcp"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-lg font-medium text-neutral-800 transition-colors hover:bg-neutral-200/70 dark:text-neutral-200 dark:hover:bg-neutral-800/70"
+                >
+                  <span>MCP</span>
                   <svg
                     className="h-4 w-4 text-neutral-400"
                     fill="none"

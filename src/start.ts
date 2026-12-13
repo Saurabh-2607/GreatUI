@@ -1,4 +1,8 @@
-import { createMiddleware, createStart } from "@tanstack/react-start";
+import {
+  createCsrfMiddleware,
+  createMiddleware,
+  createStart,
+} from "@tanstack/react-start";
 
 const PERMANENT_REDIRECTS: Record<string, string> = {
   "/sponsor": "/sponsors",
@@ -35,6 +39,10 @@ const redirectMiddleware = createMiddleware().server(
   },
 );
 
+const csrfMiddleware = createCsrfMiddleware({
+  filter: (ctx) => ctx.handlerType === "serverFn",
+});
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [redirectMiddleware],
+  requestMiddleware: [csrfMiddleware, redirectMiddleware],
 }));

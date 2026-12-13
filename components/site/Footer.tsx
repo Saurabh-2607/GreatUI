@@ -117,6 +117,12 @@ export function Footer() {
               >
                 Changelog
               </Link>
+              <Link
+                to="/mcp"
+                className="transition-colors hover:text-[#f6821f] dark:hover:text-[#f6821f]"
+              >
+                MCP
+              </Link>
               <span
                 className="h-4 w-px bg-neutral-300 dark:bg-neutral-700"
                 aria-hidden="true"
