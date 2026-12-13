@@ -5,6 +5,12 @@ export type ChangelogItem = {
 
 export const changelogData: ChangelogItem[] = [
   {
+    date: "December 14, 2026",
+    features: [
+      "Added [MCP Server](/mcp) documentation page with setup instructions for Claude Code, Cursor, VS Code, Codex, and OpenCode to browse and install Great UI components via the shadcn MCP server.",
+    ],
+  },
+  {
     date: "October 28, 2026",
     features: [
       "Added [Fluid App Dock](/components/fluid-app-dock) component featuring a continuous bell-curve top dock background that organically arches upward on hover with proximity scale magnification, squircle icon tile containers, item lift, click bounce physics, and dual-theme frosted glass styling.",
