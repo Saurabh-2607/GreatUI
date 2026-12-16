@@ -157,12 +157,9 @@ export async function fetchSponsorStats(): Promise<SponsorStatsPayload> {
 
   try {
     const [posthogRes, starCount] = await Promise.all([
-      fetch(
-        ".json",
-        {
-          signal: AbortSignal.timeout(6000),
-        },
-      ).catch(() => null),
+      fetch(".json", {
+        signal: AbortSignal.timeout(6000),
+      }).catch(() => null),
       fetchGithubStars(),
     ]);
 
